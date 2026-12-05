@@ -10,15 +10,15 @@ export const GalleryPage: React.FC = () => {
   const [filter, setFilter] = useState<'all' | 'motorcycles' | 'scooters' | 'adventure'>('all');
 
   const galleryItems = [
-    { title: 'Hero XPulse 200 4V Off-Road Trail', category: 'adventure', tag: 'Adventure Rally', image: 'https://s7ap1.scene7.com/is/image/hmcl/xpulse-200-4v?fmt=webp-alpha' },
-    { title: 'Xtreme 250R Quarter-Liter Beast', category: 'motorcycles', tag: 'Performance Sport', image: 'https://s7ap1.scene7.com/is/image/hmcl/xtreme-new-05?fmt=webp-alpha' },
-    { title: 'Xtreme 160R 4V Street Stance', category: 'motorcycles', tag: 'Streetfighter', image: 'https://s7ap1.scene7.com/is/image/hmcl/xtreme160r-image-06?fmt=webp-alpha' },
-    { title: 'New Destini 125 Front ABS Profile', category: 'scooters', tag: 'Neo-Retro', image: 'https://s7ap1.scene7.com/is/image/hmcl/destini-prime?fmt=webp-alpha' },
-    { title: 'Xoom 110 Cornering Light Showcase', category: 'scooters', tag: 'Urban Sport', image: 'https://s7ap1.scene7.com/is/image/hmcl/xoom-110?fmt=webp-alpha' },
-    { title: 'Splendor+ XTEC 2.0 H-LED Signature', category: 'motorcycles', tag: 'Legend', image: 'https://s7ap1.scene7.com/is/image/hmcl/splendorplus_xtec_2.0?fmt=webp-alpha' },
-    { title: 'Xoom 160 All-Terrain Maxi Scooter', category: 'adventure', tag: 'Maxi Touring', image: 'https://s7ap1.scene7.com/is/image/hmcl/xoom_160-1?fmt=webp-alpha' },
-    { title: 'Xtreme 125R Sprint-EBT Action', category: 'motorcycles', tag: 'Performance 125', image: 'https://s7ap1.scene7.com/is/image/hmcl/xtreme-new-05?fmt=webp-alpha' },
-    { title: 'Pleasure+ XTEC Jubilant Yellow', category: 'scooters', tag: 'Family Comfort', image: 'https://s7ap1.scene7.com/is/image/hmcl/Pleasure-plus-xtec-nav?fmt=webp-alpha' },
+    { title: 'Hero XPulse Off-Road Trail', category: 'adventure', tag: 'Adventure Rally', image: 'https://s7ap1.scene7.com/is/image/hmcl/xpulse-200-4v?fmt=webp-alpha' },
+    { title: 'Hero Xtreme Street Stance', category: 'motorcycles', tag: 'Streetfighter', image: 'https://s7ap1.scene7.com/is/image/hmcl/xtreme160r-image-06?fmt=webp-alpha' },
+    { title: 'Hero Destini Neo-Retro Profile', category: 'scooters', tag: 'Family Comfort', image: 'https://s7ap1.scene7.com/is/image/hmcl/destini-prime?fmt=webp-alpha' },
+    { title: 'Hero Xoom Cornering Light Showcase', category: 'scooters', tag: 'Urban Sport', image: 'https://s7ap1.scene7.com/is/image/hmcl/xoom-110?fmt=webp-alpha' },
+    { title: 'Hero Splendor Everyday Legend', category: 'motorcycles', tag: 'Bestseller', image: 'https://s7ap1.scene7.com/is/image/hmcl/splendor-plus-nav?fmt=webp-alpha' },
+    { title: 'Hero Glamour Executive Profile', category: 'motorcycles', tag: 'Executive', image: 'https://s7ap1.scene7.com/is/image/hmcl/glamour?fmt=webp-alpha' },
+    { title: 'Hero Passion+ Classic Style', category: 'motorcycles', tag: 'Commuter', image: 'https://s7ap1.scene7.com/is/image/hmcl/passion_-new-variant?fmt=webp-alpha' },
+    { title: 'Hero HF Deluxe Reliable Commuter', category: 'motorcycles', tag: 'High Value', image: 'https://s7ap1.scene7.com/is/image/hmcl/hf-deluxe-new?fmt=webp-alpha' },
+    { title: 'Hero Pleasure+ Jubilant Yellow', category: 'scooters', tag: 'Modern Family', image: 'https://s7ap1.scene7.com/is/image/hmcl/Pleasure-plus-xtec-nav?fmt=webp-alpha' },
   ];
 
   const filteredItems = galleryItems.filter((item) => filter === 'all' || item.category === filter);

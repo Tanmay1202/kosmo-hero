@@ -6,7 +6,7 @@ import { Button } from '../common/Button';
 export const ServiceBookingForm: React.FC<{ className?: string }> = ({ className = '' }) => {
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
-  const [vehicleModel, setVehicleModel] = useState('Splendor+');
+  const [vehicleModel, setVehicleModel] = useState('Splendor');
   const [regNumber, setRegNumber] = useState('');
   const [selectedBranch, setSelectedBranch] = useState('jalandhar-main');
   const [serviceType, setServiceType] = useState('Free Periodic Service');
@@ -194,7 +194,7 @@ export const ServiceBookingForm: React.FC<{ className?: string }> = ({ className
             required
             value={vehicleModel}
             onChange={(e) => setVehicleModel(e.target.value)}
-            placeholder="e.g. Splendor+, Xpulse 200, Destini"
+            placeholder="e.g. Splendor, XPulse, Destini"
             className="w-full px-3 py-2.5 text-xs sm:text-sm border border-gray-300 rounded-sm focus:border-[#ee2326] focus:ring-1 focus:ring-[#ee2326] outline-none"
           />
         </div>

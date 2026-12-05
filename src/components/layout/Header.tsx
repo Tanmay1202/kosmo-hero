@@ -4,6 +4,8 @@ import { Menu, X, ChevronDown, PhoneCall, Calendar, Wrench, Shield, Sparkles } f
 import { Button } from '../common/Button';
 import { QuickContactBar } from './QuickContactBar';
 import { MobileNav } from './MobileNav';
+import { MOTORCYCLES } from '../../data/motorcycles';
+import { SCOOTERS } from '../../data/scooters';
 
 export const Header: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -89,15 +91,15 @@ export const Header: React.FC = () => {
                       to="/motorcycles"
                       className="flex items-center justify-between px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-800 hover:bg-gray-50 hover:text-[#ee2326] transition-colors"
                     >
-                      <span>Motorcycles (17 Models)</span>
+                      <span>Motorcycles ({MOTORCYCLES.length} Models)</span>
                       <span className="text-[10px] bg-red-100 text-[#ee2326] px-1.5 py-0.5 rounded">All CC</span>
                     </Link>
                     <Link
                       to="/scooters"
                       className="flex items-center justify-between px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-800 hover:bg-gray-50 hover:text-[#ee2326] transition-colors"
                     >
-                      <span>Scooters (7 Models)</span>
-                      <span className="text-[10px] bg-gray-100 text-gray-700 px-1.5 py-0.5 rounded">110-160cc</span>
+                      <span>Scooters ({SCOOTERS.length} Models)</span>
+                      <span className="text-[10px] bg-gray-100 text-gray-700 px-1.5 py-0.5 rounded">110-125cc</span>
                     </Link>
                     <div className="border-t border-gray-100 my-1"></div>
                     <Link

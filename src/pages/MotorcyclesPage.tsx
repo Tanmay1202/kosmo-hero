@@ -12,7 +12,7 @@ export const MotorcyclesPage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState<'featured' | 'price-asc' | 'price-desc' | 'cc-desc'>('featured');
 
-  const categories = ['All', 'Practical Commuter', 'Executive', 'Performance', 'Adventure', 'Performance Sport'];
+  const categories = ['All', 'Practical Commuter', 'Executive', 'Performance', 'Adventure'];
 
   // Filter and sort
   const filteredBikes = MOTORCYCLES.filter((bike) => {
@@ -23,8 +23,8 @@ export const MotorcyclesPage: React.FC = () => {
       bike.category.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesCategory && matchesSearch;
   }).sort((a, b) => {
-    const priceA = parseInt(a.startingPrice.replace(/[^0-9]/g, '')) || 0;
-    const priceB = parseInt(b.startingPrice.replace(/[^0-9]/g, '')) || 0;
+    const priceA = parseInt(a.price.replace(/[^0-9]/g, '')) || 0;
+    const priceB = parseInt(b.price.replace(/[^0-9]/g, '')) || 0;
 
     if (sortBy === 'price-asc') return priceA - priceB;
     if (sortBy === 'price-desc') return priceB - priceA;
@@ -40,7 +40,7 @@ export const MotorcyclesPage: React.FC = () => {
           <Breadcrumbs items={[{ label: 'Motorcycles' }]} className="text-gray-400 mb-4" />
           <div className="max-w-3xl">
             <span className="text-xs font-bold uppercase tracking-widest text-[#ee2326]">
-              Complete Motorcycle Lineup • 17 Models
+              Complete Motorcycle Lineup • {MOTORCYCLES.length} Models
             </span>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-white mt-1">
               Hero Motorcycles
@@ -116,7 +116,7 @@ export const MotorcyclesPage: React.FC = () => {
 
         {/* Motorcycle Grid */}
         {filteredBikes.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredBikes.map((bike) => (
               <VehicleCard key={bike.id} vehicle={bike} />
             ))}
@@ -138,7 +138,7 @@ export const MotorcyclesPage: React.FC = () => {
               Not sure which Hero motorcycle fits your lifestyle?
             </h3>
             <p className="text-xs text-gray-300 mt-1">
-              Speak with a certified Kosmo Hero sales specialist for personalised variant comparison, mileage reports, and spot financing.
+              Speak with a certified Kosmo Hero sales specialist for personalised model comparison, mileage reports, and spot financing.
             </p>
           </div>
           <Button to="/book-test-ride" variant="primary" size="md">

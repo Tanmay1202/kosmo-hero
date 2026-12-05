@@ -35,7 +35,7 @@ export const PrivacyPolicyPage: React.FC = () => {
           <p>We collect information you explicitly provide to us when submitting forms on this website, including:</p>
           <ul className="list-disc pl-5 mt-2 space-y-1">
             <li>Full Name and contact details (mobile phone number and email address).</li>
-            <li>Vehicle preferences, model variants of interest, and preferred dealership branch.</li>
+            <li>Vehicle preferences, two-wheeler models of interest, and preferred dealership branch.</li>
             <li>Registration details (for workshop service appointments).</li>
             <li>Trade-in vehicle information (for Hero Sure exchange valuation).</li>
           </ul>

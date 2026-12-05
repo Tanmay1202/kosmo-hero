@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { MOTORCYCLES } from '../../data/motorcycles';
 import { SCOOTERS } from '../../data/scooters';
 import { VehicleCard } from '../common/VehicleCard';
@@ -7,25 +7,29 @@ import { SectionHeading } from '../common/SectionHeading';
 import { Button } from '../common/Button';
 
 export const VehicleShowcaseTabs: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'commuter' | 'executive' | 'performance' | 'scooters'>('commuter');
+  const [activeTab, setActiveTab] = useState<'motorcycles' | 'commuter' | 'performance' | 'scooters'>('motorcycles');
 
-  const commuterBikes = MOTORCYCLES.filter((m) => m.category === 'Practical Commuter').slice(0, 4);
-  const executiveBikes = MOTORCYCLES.filter((m) => m.category === 'Executive' || m.slug === 'xtreme-125r').slice(0, 4);
-  const performanceBikes = MOTORCYCLES.filter((m) => m.category === 'Performance' || m.category === 'Adventure' || m.category === 'Performance Sport').slice(0, 4);
-  const scootersList = SCOOTERS.slice(0, 4);
+  const allMotorcycles = MOTORCYCLES;
+  const commuterAndExecutiveBikes = MOTORCYCLES.filter(
+    (m) => m.category === 'Practical Commuter' || m.category === 'Executive'
+  );
+  const performanceAndAdventureBikes = MOTORCYCLES.filter(
+    (m) => m.category === 'Performance' || m.category === 'Adventure'
+  );
+  const scootersList = SCOOTERS;
 
   const getVehicles = () => {
     switch (activeTab) {
+      case 'motorcycles':
+        return allMotorcycles;
       case 'commuter':
-        return commuterBikes;
-      case 'executive':
-        return executiveBikes;
+        return commuterAndExecutiveBikes;
       case 'performance':
-        return performanceBikes;
+        return performanceAndAdventureBikes;
       case 'scooters':
         return scootersList;
       default:
-        return commuterBikes;
+        return allMotorcycles;
     }
   };
 
@@ -45,11 +49,11 @@ export const VehicleShowcaseTabs: React.FC = () => {
 
           <div className="mt-6 md:mt-0 flex gap-2">
             <Button to="/motorcycles" variant="secondary" size="sm">
-              <span>All Bikes (18)</span>
+              <span>All Bikes ({MOTORCYCLES.length})</span>
               <ArrowRight className="w-3.5 h-3.5 ml-1" />
             </Button>
             <Button to="/scooters" variant="outline" size="sm">
-              <span>All Scooters (7)</span>
+              <span>All Scooters ({SCOOTERS.length})</span>
               <ArrowRight className="w-3.5 h-3.5 ml-1" />
             </Button>
           </div>
@@ -58,6 +62,17 @@ export const VehicleShowcaseTabs: React.FC = () => {
         {/* Tab Controls */}
         <div className="flex overflow-x-auto pb-2 scrollbar-none gap-2 mb-8 border-b border-gray-200">
           <button
+            onClick={() => setActiveTab('motorcycles')}
+            className={`px-5 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider rounded-t-sm whitespace-nowrap transition-colors cursor-pointer border-b-2 ${
+              activeTab === 'motorcycles'
+                ? 'border-[#ee2326] text-[#ee2326] bg-white'
+                : 'border-transparent text-gray-600 hover:text-black'
+            }`}
+          >
+            All Motorcycles ({MOTORCYCLES.length})
+          </button>
+
+          <button
             onClick={() => setActiveTab('commuter')}
             className={`px-5 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider rounded-t-sm whitespace-nowrap transition-colors cursor-pointer border-b-2 ${
               activeTab === 'commuter'
@@ -65,18 +80,7 @@ export const VehicleShowcaseTabs: React.FC = () => {
                 : 'border-transparent text-gray-600 hover:text-black'
             }`}
           >
-            Practical Commuters (100cc)
-          </button>
-
-          <button
-            onClick={() => setActiveTab('executive')}
-            className={`px-5 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider rounded-t-sm whitespace-nowrap transition-colors cursor-pointer border-b-2 ${
-              activeTab === 'executive'
-                ? 'border-[#ee2326] text-[#ee2326] bg-white'
-                : 'border-transparent text-gray-600 hover:text-black'
-            }`}
-          >
-            Executive 125cc Series
+            Commuter &amp; Executive
           </button>
 
           <button
@@ -87,7 +91,7 @@ export const VehicleShowcaseTabs: React.FC = () => {
                 : 'border-transparent text-gray-600 hover:text-black'
             }`}
           >
-            Performance & Adventure (160-250cc)
+            Performance &amp; Adventure
           </button>
 
           <button
@@ -98,12 +102,12 @@ export const VehicleShowcaseTabs: React.FC = () => {
                 : 'border-transparent text-gray-600 hover:text-black'
             }`}
           >
-            Modern Scooters (110-160cc)
+            Modern Scooters ({SCOOTERS.length})
           </button>
         </div>
 
         {/* Vehicle Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {currentVehicles.map((vehicle) => (
             <VehicleCard key={vehicle.id} vehicle={vehicle} />
           ))}

@@ -87,10 +87,10 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({ vehicle }) => {
         <div className="pt-2">
           <div className="mb-3">
             <span className="text-[10px] uppercase font-bold text-gray-400 tracking-wider block">
-              Starting Ex-Showroom (Delhi)
+              Ex-Showroom Price (Delhi)
             </span>
             <div className="text-lg font-black text-gray-900 tracking-tight">
-              {vehicle.startingPrice}
+              {vehicle.price}
               <span className="text-[10px] text-gray-400 font-normal ml-1">*</span>
             </div>
           </div>

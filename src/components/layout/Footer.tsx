@@ -91,13 +91,12 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-2 text-xs text-gray-400">
               <li><Link to="/motorcycles" className="hover:text-white transition-colors">All Motorcycles</Link></li>
-              <li><Link to="/motorcycles/splendor-plus-xtec-2-0" className="hover:text-white transition-colors">Splendor+ XTEC 2.0</Link></li>
-              <li><Link to="/motorcycles/splendor-plus" className="hover:text-white transition-colors">Splendor+</Link></li>
-              <li><Link to="/motorcycles/xtreme-125r" className="hover:text-white transition-colors">Xtreme 125R</Link></li>
-              <li><Link to="/motorcycles/xtreme-160r-4v" className="hover:text-white transition-colors">Xtreme 160R 4V</Link></li>
-              <li><Link to="/motorcycles/xpulse-200-4v" className="hover:text-white transition-colors">XPulse 200 4V</Link></li>
-              <li><Link to="/motorcycles/xpulse-210" className="hover:text-white transition-colors">XPulse 210</Link></li>
+              <li><Link to="/motorcycles/splendor" className="hover:text-white transition-colors">Splendor</Link></li>
               <li><Link to="/motorcycles/hf-deluxe" className="hover:text-white transition-colors">HF Deluxe</Link></li>
+              <li><Link to="/motorcycles/passion-plus" className="hover:text-white transition-colors">Passion+</Link></li>
+              <li><Link to="/motorcycles/glamour" className="hover:text-white transition-colors">Glamour</Link></li>
+              <li><Link to="/motorcycles/xtreme" className="hover:text-white transition-colors">Xtreme</Link></li>
+              <li><Link to="/motorcycles/xpulse" className="hover:text-white transition-colors">XPulse</Link></li>
             </ul>
           </div>
 
@@ -109,11 +108,9 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-2 text-xs text-gray-400">
               <li><Link to="/scooters" className="hover:text-white transition-colors">All Scooters</Link></li>
-              <li><Link to="/scooters/new-destini-125" className="hover:text-white transition-colors">New Destini 125 (ABS)</Link></li>
-              <li><Link to="/scooters/xoom-110" className="hover:text-white transition-colors">Xoom 110 Cornering</Link></li>
-              <li><Link to="/scooters/xoom-160" className="hover:text-white transition-colors">Xoom 160 Maxi</Link></li>
-              <li><Link to="/scooters/pleasure-plus-xtec" className="hover:text-white transition-colors">Pleasure+ XTEC</Link></li>
-              <li><Link to="/scooters/destini-prime" className="hover:text-white transition-colors">Destini Prime</Link></li>
+              <li><Link to="/scooters/destini" className="hover:text-white transition-colors">Destini</Link></li>
+              <li><Link to="/scooters/pleasure-plus" className="hover:text-white transition-colors">Pleasure+</Link></li>
+              <li><Link to="/scooters/xoom" className="hover:text-white transition-colors">Xoom</Link></li>
               <li><Link to="/digital-showroom" className="hover:text-white transition-colors">Digital 360° Showroom</Link></li>
             </ul>
           </div>

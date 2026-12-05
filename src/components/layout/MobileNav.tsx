@@ -2,6 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { X, Phone, MapPin, Calendar, Wrench, ShieldAlert } from 'lucide-react';
 import { Button } from '../common/Button';
+import { MOTORCYCLES } from '../../data/motorcycles';
+import { SCOOTERS } from '../../data/scooters';
 
 interface MobileNavProps {
   isOpen: boolean;
@@ -65,14 +67,14 @@ export const MobileNav: React.FC<MobileNavProps> = ({ isOpen, onClose }) => {
               onClick={onClose}
               className="block px-6 py-3 text-sm font-bold uppercase tracking-wider text-gray-900 hover:bg-red-50 hover:text-[#ee2326] border-b border-gray-50"
             >
-              Motorcycles (18 Models)
+              Motorcycles ({MOTORCYCLES.length} Models)
             </Link>
             <Link
               to="/scooters"
               onClick={onClose}
               className="block px-6 py-3 text-sm font-bold uppercase tracking-wider text-gray-900 hover:bg-red-50 hover:text-[#ee2326] border-b border-gray-50"
             >
-              Scooters (7 Models)
+              Scooters ({SCOOTERS.length} Models)
             </Link>
             <Link
               to="/offers"

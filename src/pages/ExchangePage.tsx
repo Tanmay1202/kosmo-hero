@@ -11,7 +11,7 @@ export const ExchangePage: React.FC = () => {
   const [currentMake, setCurrentMake] = useState('');
   const [currentModel, setCurrentModel] = useState('');
   const [manufacturingYear, setManufacturingYear] = useState('2020');
-  const [targetVehicle, setTargetVehicle] = useState('Splendor+ XTEC 2.0');
+  const [targetVehicle, setTargetVehicle] = useState('Splendor');
   const [ownerName, setOwnerName] = useState('');
   const [phone, setPhone] = useState('');
   const [branch, setBranch] = useState('jalandhar-main');

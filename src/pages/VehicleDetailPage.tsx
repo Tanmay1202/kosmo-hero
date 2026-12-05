@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { useParams, Link, Navigate } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { useParams } from 'react-router-dom';
 import { Breadcrumbs } from '../components/layout/Breadcrumbs';
 import { MOTORCYCLES } from '../data/motorcycles';
 import { SCOOTERS } from '../data/scooters';
@@ -14,19 +14,23 @@ import {
   Fuel,
   ShieldCheck,
   CheckCircle2,
-  ExternalLink,
   ChevronRight,
   PhoneCall,
-  Calendar,
-  Layers,
-  Wrench,
-  HelpCircle,
 } from 'lucide-react';
 
 export const VehicleDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const allVehicles = [...MOTORCYCLES, ...SCOOTERS];
   const vehicle = allVehicles.find((v) => v.slug === slug);
+
+  // Interactive State
+  const [selectedColorIndex, setSelectedColorIndex] = useState(0);
+  const [activeSpecTab, setActiveSpecTab] = useState<'engine' | 'brakes' | 'suspension' | 'dimensions' | 'electricals'>('engine');
+
+  useEffect(() => {
+    setSelectedColorIndex(0);
+    setActiveSpecTab('engine');
+  }, [slug]);
 
   // If vehicle slug is not recognized
   if (!vehicle) {
@@ -51,20 +55,14 @@ export const VehicleDetailPage: React.FC = () => {
     );
   }
 
-  // Interactive State
-  const [selectedVariantIndex, setSelectedVariantIndex] = useState(0);
-  const [selectedColorIndex, setSelectedColorIndex] = useState(0);
-  const [activeSpecTab, setActiveSpecTab] = useState<'engine' | 'brakes' | 'suspension' | 'dimensions' | 'electricals'>('engine');
-
-  const selectedVariant = vehicle.variants[selectedVariantIndex] || vehicle.variants[0];
   const selectedColor = vehicle.colors[selectedColorIndex] || vehicle.colors[0];
 
-  // Similar models in same category or price range
+  // Similar models in same category or vehicle type
   const similarModels = allVehicles
     .filter((v) => v.id !== vehicle.id && (v.category === vehicle.category || v.type === vehicle.type))
     .slice(0, 4);
 
-  const priceNumeric = parseInt(vehicle.startingPrice.replace(/[^0-9]/g, '')) || 85000;
+  const priceNumeric = parseInt(vehicle.price.replace(/[^0-9]/g, '')) || 85000;
 
   return (
     <div className="bg-white min-h-screen">
@@ -76,7 +74,7 @@ export const VehicleDetailPage: React.FC = () => {
               {vehicle.name}
             </h2>
             <span className="text-xs font-bold text-[#ee2326] hidden sm:inline">
-              {selectedVariant.price}
+              {vehicle.price}
             </span>
           </div>
 
@@ -169,7 +167,7 @@ export const VehicleDetailPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Column: Pricing, Variants & Highlights (5 Cols) */}
+          {/* Right Column: Pricing & Highlights (5 Cols) */}
           <div className="lg:col-span-5 space-y-6">
             <div>
               <span className="text-xs font-bold uppercase tracking-widest text-[#ee2326]">
@@ -183,46 +181,18 @@ export const VehicleDetailPage: React.FC = () => {
               </p>
             </div>
 
-            {/* Starting Price Box */}
+            {/* Price Box */}
             <div className="p-5 bg-neutral-900 text-white rounded-sm border-l-4 border-[#ee2326]">
               <span className="text-[10px] uppercase font-bold text-gray-400 tracking-wider block">
-                Selected Variant Price
+                Ex-Showroom Price
               </span>
               <div className="text-3xl font-black text-white tracking-tight mt-0.5">
-                {selectedVariant.price}
+                {vehicle.price}
                 <span className="text-xs font-normal text-gray-400 ml-1.5">*Ex-Showroom Delhi</span>
               </div>
               <p className="text-[11px] text-gray-400 mt-1">
                 Prices vary by location. Contact your nearest Kosmo Hero branch for exact Punjab on-road quotation.
               </p>
-            </div>
-
-            {/* Variant Selector */}
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">
-                Choose Model Variant
-              </label>
-              <div className="space-y-2">
-                {vehicle.variants.map((variant, idx) => (
-                  <div
-                    key={idx}
-                    onClick={() => setSelectedVariantIndex(idx)}
-                    className={`p-3.5 rounded-sm border transition-all cursor-pointer flex items-center justify-between ${
-                      selectedVariantIndex === idx
-                        ? 'border-[#ee2326] bg-red-50/40 ring-1 ring-[#ee2326]'
-                        : 'border-gray-200 hover:border-gray-300 bg-white'
-                    }`}
-                  >
-                    <div>
-                      <div className="text-xs font-bold uppercase text-gray-900">{variant.name}</div>
-                      <div className="text-[11px] text-gray-500 mt-0.5">
-                        {variant.highlights.join(' • ')}
-                      </div>
-                    </div>
-                    <div className="text-xs font-mono font-bold text-gray-900">{variant.price}</div>
-                  </div>
-                ))}
-              </div>
             </div>
 
             {/* Quick CTAs */}
@@ -400,13 +370,13 @@ export const VehicleDetailPage: React.FC = () => {
       {/* Embedded Finance Calculator */}
       <section id="finance-calc" className="py-12 bg-gray-50 border-y border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <FinanceCalculator initialPrice={priceNumeric} modelName={vehicle.name} />
+          <FinanceCalculator key={vehicle.slug} initialPrice={priceNumeric} modelName={vehicle.name} />
         </div>
       </section>
 
       {/* Embedded Test Ride Booking Form */}
       <section id="test-ride-section" className="py-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <TestRideForm initialModelSlug={vehicle.slug} />
+        <TestRideForm key={vehicle.slug} initialModelSlug={vehicle.slug} />
       </section>
 
       {/* Similar Models Carousel */}

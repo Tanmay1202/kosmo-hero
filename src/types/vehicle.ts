@@ -1,13 +1,7 @@
 export type VehicleType = 'motorcycle' | 'scooter';
 
-export type MotorcycleCategory = 'Practical Commuter' | 'Executive' | 'Performance' | 'Adventure' | 'Performance Sport';
-export type ScooterCategory = 'Modern Family' | 'Commuter Scooter' | 'Family Comfort' | 'Premium Executive' | 'Sporty Urban' | 'Adventure Maxi-Scooter';
-
-export interface VehicleVariant {
-  name: string;
-  price: string;
-  highlights: string[];
-}
+export type MotorcycleCategory = 'Practical Commuter' | 'Executive' | 'Performance' | 'Adventure';
+export type ScooterCategory = 'Modern Family' | 'Family Comfort' | 'Sporty Urban';
 
 export interface VehicleColor {
   name: string;
@@ -64,13 +58,12 @@ export interface Vehicle {
   type: VehicleType;
   category: MotorcycleCategory | ScooterCategory;
   tagline: string;
-  startingPrice: string;
+  price: string;
   priceBasis: string;
   image: string;
   displacementCc: number;
   mileageClaim?: string;
   keyFeatures: string[];
-  variants: VehicleVariant[];
   colors: VehicleColor[];
   specs: VehicleSpecs;
   badge?: string;

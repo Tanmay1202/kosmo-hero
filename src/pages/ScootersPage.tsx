@@ -10,7 +10,7 @@ export const ScootersPage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState<'featured' | 'price-asc' | 'price-desc' | 'cc-desc'>('featured');
 
-  const categories = ['All', 'Modern Family', 'Commuter Scooter', 'Family Comfort', 'Premium Executive', 'Sporty Urban', 'Adventure Maxi-Scooter'];
+  const categories = ['All', 'Modern Family', 'Family Comfort', 'Sporty Urban'];
 
   const filteredScooters = SCOOTERS.filter((scooter) => {
     const matchesCategory = selectedCategory === 'All' || scooter.category === selectedCategory;
@@ -20,8 +20,8 @@ export const ScootersPage: React.FC = () => {
       scooter.category.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesCategory && matchesSearch;
   }).sort((a, b) => {
-    const priceA = parseInt(a.startingPrice.replace(/[^0-9]/g, '')) || 0;
-    const priceB = parseInt(b.startingPrice.replace(/[^0-9]/g, '')) || 0;
+    const priceA = parseInt(a.price.replace(/[^0-9]/g, '')) || 0;
+    const priceB = parseInt(b.price.replace(/[^0-9]/g, '')) || 0;
 
     if (sortBy === 'price-asc') return priceA - priceB;
     if (sortBy === 'price-desc') return priceB - priceA;
@@ -37,7 +37,7 @@ export const ScootersPage: React.FC = () => {
           <Breadcrumbs items={[{ label: 'Scooters' }]} className="text-gray-400 mb-4" />
           <div className="max-w-3xl">
             <span className="text-xs font-bold uppercase tracking-widest text-[#ee2326] flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5" /> Urban &amp; Family Mobility • 7 Models
+              <Sparkles className="w-3.5 h-3.5" /> Urban &amp; Family Mobility • {SCOOTERS.length} Models
             </span>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-white mt-1">
               Hero Scooters
@@ -110,7 +110,7 @@ export const ScootersPage: React.FC = () => {
         </div>
 
         {/* Scooters Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredScooters.map((scooter) => (
             <VehicleCard key={scooter.id} vehicle={scooter} />
           ))}

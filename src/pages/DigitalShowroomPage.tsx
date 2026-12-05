@@ -6,14 +6,7 @@ import { Button } from '../components/common/Button';
 import { Sparkles, RotateCw, Eye, ArrowRight, PhoneCall, Gauge, Zap, Fuel, ShieldCheck } from 'lucide-react';
 
 export const DigitalShowroomPage: React.FC = () => {
-  const showcaseModels = [
-    MOTORCYCLES.find((m) => m.slug === 'xtreme-250r') || MOTORCYCLES[0],
-    MOTORCYCLES.find((m) => m.slug === 'xpulse-200-4v')!,
-    MOTORCYCLES.find((m) => m.slug === 'xtreme-125r')!,
-    MOTORCYCLES.find((m) => m.slug === 'splendor-plus-xtec-2-0')!,
-    SCOOTERS.find((s) => s.slug === 'new-destini-125')!,
-    SCOOTERS.find((s) => s.slug === 'xoom-160')!,
-  ].filter(Boolean);
+  const showcaseModels = [...MOTORCYCLES, ...SCOOTERS];
 
   const [selectedModelIndex, setSelectedModelIndex] = useState(0);
   const [selectedColorIndex, setSelectedColorIndex] = useState(0);
@@ -95,7 +88,7 @@ export const DigitalShowroomPage: React.FC = () => {
               {currentVehicle.name}
             </h2>
             <div className="text-lg font-mono font-bold text-gray-300 mt-0.5">
-              {currentVehicle.startingPrice}*
+              {currentVehicle.price}*
             </div>
           </div>
 

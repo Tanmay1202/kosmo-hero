@@ -8,7 +8,7 @@ export const JOB_OPENINGS: JobOpening[] = [
     location: 'Jalandhar Branches',
     experience: '1-3 Years',
     type: 'Full-Time',
-    description: 'Lead prospective two-wheeler customers through vehicle walkarounds, explain variant features, organize test rides, coordinate with Hero FinCorp for spot loan processing, and ensure a memorable delivery experience.',
+    description: 'Lead prospective two-wheeler customers through vehicle walkarounds, explain key vehicle features, organize test rides, coordinate with Hero FinCorp for spot loan processing, and ensure a memorable delivery experience.',
     responsibilities: [
       'Engage with walk-in customers and telephone enquiries with warmth and deep vehicle product knowledge.',
       'Demonstrate features such as i3S technology, Bluetooth navigation, and ABS safety during test rides.',

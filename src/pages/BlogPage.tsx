@@ -13,11 +13,11 @@ export const BlogPage: React.FC = () => {
       readTime: '4 min read',
       date: 'October 2026',
       summary: 'Learn the science behind Hero’s patented i3S technology that automatically switches off your engine when idling at traffic signals and restarts with a simple clutch pull.',
-      image: 'https://s7ap1.scene7.com/is/image/hmcl/splendorplus_xtec_2.0?fmt=webp-alpha',
+      image: 'https://s7ap1.scene7.com/is/image/hmcl/splendor-plus-nav?fmt=webp-alpha',
     },
     {
-      id: 'xpulse-200-monsoon-trail-tips',
-      title: 'Preparing Your XPulse 200 4V for Monsoon Trails & Rough Punjab Terrain',
+      id: 'xpulse-monsoon-trail-tips',
+      title: 'Preparing Your XPulse for Monsoon Trails & Rough Punjab Terrain',
       category: 'Rider Tips',
       readTime: '6 min read',
       date: 'September 2026',
@@ -31,7 +31,7 @@ export const BlogPage: React.FC = () => {
       readTime: '3 min read',
       date: 'August 2026',
       summary: 'Counterfeit oils cause thermal degradation and premature piston wear. Discover how Hero OEM synthetic blends keep your engine running cooler and cleaner.',
-      image: 'https://s7ap1.scene7.com/is/image/hmcl/splendorplus_xtec_2.0?fmt=webp-alpha',
+      image: 'https://s7ap1.scene7.com/is/image/hmcl/splendor-plus-nav?fmt=webp-alpha',
     },
     {
       id: 'be-a-safe-hero-road-guidelines',
@@ -40,7 +40,7 @@ export const BlogPage: React.FC = () => {
       readTime: '5 min read',
       date: 'July 2026',
       summary: 'From proper ISI helmet strap tightness to maintaining safe blind-spot distances behind commercial trucks — our certified riding safety recommendations.',
-      image: 'https://s7ap1.scene7.com/is/image/hmcl/xtreme-new-05?fmt=webp-alpha',
+      image: 'https://s7ap1.scene7.com/is/image/hmcl/xtreme160r-image-06?fmt=webp-alpha',
     },
   ];
 
